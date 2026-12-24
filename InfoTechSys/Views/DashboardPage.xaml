@@ -1,0 +1,328 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="InfoTechSys.Views.DashboardPage"
+    BackgroundColor="#F1F4F9"
+    Title="Painel Principal">
+
+    <Grid ColumnDefinitions="210,*">
+
+        <ScrollView Grid.Column="0"
+                    BackgroundColor="#172B4D">
+
+            <VerticalStackLayout Padding="15" Spacing="12">
+
+                <Label Text="💻 InfoTechSys"
+                       FontSize="21"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       Margin="5,15,0,25"/>
+
+                <Label Text="MENU PRINCIPAL"
+                       FontSize="11"
+                       TextColor="#94A3B8"
+                       Margin="5,0"/>
+
+                <Button Text="▦  Dashboard"
+                        BackgroundColor="#2855A6"
+                        TextColor="White"
+                        HorizontalOptions="Fill"/>
+
+                <Button x:Name="ProdutosButton"
+                        Text="▣  Produtos"
+                        Clicked="OnProdutosClicked"
+                        BackgroundColor="Transparent"
+                        TextColor="White"
+                        HorizontalOptions="Fill"/>
+
+                <Button x:Name="ClientesButton"
+                        Text="♙  Clientes"
+                        Clicked="OnClientesClicked"
+                        BackgroundColor="Transparent"
+                        TextColor="White"
+                        HorizontalOptions="Fill"/>
+
+                <Button x:Name="FornecedoresButton"
+                        Text="Fornecedores"
+                        Clicked="OnFornecedoresClicked"
+                        BackgroundColor="#263F66"
+                        TextColor="White"
+                        CornerRadius="8"
+                        Margin="5"/>
+
+                <Button x:Name="EstoqueButton"
+                        Text="▥  Estoque"
+                        Clicked="OnEstoqueClicked"
+                        BackgroundColor="Transparent"
+                        TextColor="White"
+                        HorizontalOptions="Fill"/>
+
+                <Button x:Name="MovimentacoesButton"
+                        Text="↕  Movimentações"
+                        Clicked="OnMovimentacoesClicked"
+                        BackgroundColor="Transparent"
+                        TextColor="White"
+                        HorizontalOptions="Fill"/>
+
+                <Label x:Name="ComercialLabel"
+                       Text="COMERCIAL"
+                       FontSize="11"
+                       TextColor="#94A3B8"
+                       Margin="5,20,0,0"/>
+
+                <Button x:Name="VendasButton"
+                        Text="▣  Vendas"
+                        Clicked="OnVendasClicked"
+                        BackgroundColor="Transparent"
+                        TextColor="White"
+                        HorizontalOptions="Fill"/>
+
+                <Button x:Name="HistoricoVendasButton"
+                        Text="📋  Histórico de Vendas"
+                        Clicked="OnHistoricoVendasClicked"
+                        BackgroundColor="Transparent"
+                        TextColor="White"
+                        HorizontalOptions="Fill"/>
+
+                <Button x:Name="ContasButton"
+                        Text="💰  Contas"
+                        Clicked="OnContasClicked"
+                        BackgroundColor="#243B5E"
+                        TextColor="White"
+                        CornerRadius="8"
+                        Margin="5"/>
+
+                <Button x:Name="FinanceiroButton"
+                        Text="▤  Financeiro"
+                        Clicked="OnFinanceiroClicked"
+                        BackgroundColor="Transparent"
+                        TextColor="White"
+                        HorizontalOptions="Fill"/>
+
+                <Label x:Name="AdministracaoLabel"
+                       Text="ADMINISTRAÇÃO"
+                       FontSize="11"
+                       TextColor="#94A3B8"
+                       Margin="5,20,0,0"/>
+
+                <Button x:Name="RelatoriosButton"
+                        Text="📊  Relatórios"
+                        Clicked="OnRelatoriosClicked"
+                        BackgroundColor="Transparent"
+                        TextColor="White"
+                        HorizontalOptions="Fill"/>
+
+                <Button x:Name="ConfiguracoesButton"
+                        Text="⚙  Configurações"
+                        Clicked="OnConfiguracoesClicked"
+                        BackgroundColor="Transparent"
+                        TextColor="White"
+                        HorizontalOptions="Fill"/>
+
+                <Button Text="↪  Sair"
+                        Clicked="OnSairClicked"
+                        BackgroundColor="#9B2C2C"
+                        TextColor="White"
+                        Margin="0,25,0,10"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <ScrollView Grid.Column="1">
+
+            <VerticalStackLayout Padding="25"
+                                 Spacing="20">
+
+                <Grid ColumnDefinitions="*,Auto">
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Painel Principal"
+                               FontSize="27"
+                               FontAttributes="Bold"
+                               TextColor="#172B4D"/>
+
+                        <Label x:Name="BemVindoLabel"
+                               Text="Bem-vindo ao InfoTechSys"
+                               FontSize="14"
+                               TextColor="#64748B"/>
+                    </VerticalStackLayout>
+
+                    <Label x:Name="PerfilLabel"
+                           Grid.Column="1"
+                           Text="ADMINISTRADOR"
+                           FontSize="12"
+                           FontAttributes="Bold"
+                           TextColor="#2855A6"
+                           VerticalOptions="Center"/>
+                </Grid>
+
+                <Grid x:Name="IndicadoresGrid"
+                      ColumnDefinitions="*,*"
+                      RowDefinitions="Auto,Auto,Auto"
+                      ColumnSpacing="12"
+                      RowSpacing="12">
+
+                    <Border Grid.Row="0" Grid.Column="0"
+                            BackgroundColor="White"
+                            Padding="15"
+                            Stroke="#E2E8F0"
+                            StrokeShape="RoundRectangle 12">
+
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Vendas do mês"
+                                   TextColor="#64748B"/>
+
+                            <Label x:Name="FaturamentoLabel"
+                                   Text="R$ 0,00"
+                                   FontSize="23"
+                                   FontAttributes="Bold"
+                                   TextColor="#172B4D"/>
+
+                            <Label Text="Faturamento"
+                                   FontSize="11"
+                                   TextColor="#16A34A"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="0" Grid.Column="1"
+                            BackgroundColor="White"
+                            Padding="15"
+                            Stroke="#E2E8F0"
+                            StrokeShape="RoundRectangle 12">
+
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Vendas realizadas"
+                                   TextColor="#64748B"/>
+
+                            <Label x:Name="QuantidadeVendasLabel"
+                                   Text="0"
+                                   FontSize="23"
+                                   FontAttributes="Bold"
+                                   TextColor="#172B4D"/>
+
+                            <Label Text="Quantidade no mês"
+                                   FontSize="11"
+                                   TextColor="#64748B"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="0"
+                            BackgroundColor="White"
+                            Padding="15"
+                            Stroke="#E2E8F0"
+                            StrokeShape="RoundRectangle 12">
+
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Produtos cadastrados"
+                                   TextColor="#64748B"/>
+
+                            <Label x:Name="TotalProdutosLabel"
+                                   Text="0"
+                                   FontSize="23"
+                                   FontAttributes="Bold"
+                                   TextColor="#172B4D"/>
+
+                            <Label Text="Total de produtos"
+                                   FontSize="11"
+                                   TextColor="#64748B"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="1"
+                            BackgroundColor="White"
+                            Padding="15"
+                            Stroke="#E2E8F0"
+                            StrokeShape="RoundRectangle 12">
+
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Estoque baixo"
+                                   TextColor="#64748B"/>
+
+                            <Label x:Name="EstoqueBaixoLabel"
+                                   Text="0"
+                                   FontSize="23"
+                                   FontAttributes="Bold"
+                                   TextColor="#D97706"/>
+
+                            <Label Text="Produtos para reposição"
+                                   FontSize="11"
+                                   TextColor="#64748B"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="2"
+                            Grid.Column="0"
+                            Grid.ColumnSpan="2"
+                            BackgroundColor="White"
+                            Padding="15"
+                            Stroke="#E2E8F0"
+                            StrokeShape="RoundRectangle 12">
+
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Produtos sem estoque"
+                                   TextColor="#64748B"/>
+
+                            <Label x:Name="SemEstoqueLabel"
+                                   Text="0"
+                                   FontSize="23"
+                                   FontAttributes="Bold"
+                                   TextColor="#DC2626"/>
+
+                            <Label Text="Produtos que precisam de reposição"
+                                   FontSize="11"
+                                   TextColor="#64748B"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                </Grid>
+
+                <Label Text="Acesso rápido"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="#172B4D"/>
+
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="12">
+
+                    <Button x:Name="NovoProdutoButton"
+                            Text="+ Novo Produto"
+                            Clicked="OnProdutosClicked"
+                            BackgroundColor="#2855A6"
+                            TextColor="White"
+                            HeightRequest="50"/>
+
+                    <Button x:Name="NovaVendaButton"
+                            Grid.Column="1"
+                            Text="+ Nova Venda"
+                            Clicked="OnVendasClicked"
+                            BackgroundColor="#15803D"
+                            TextColor="White"
+                            HeightRequest="50"/>
+
+                </Grid>
+
+                <Border BackgroundColor="White"
+                        Padding="18"
+                        Stroke="#E2E8F0"
+                        StrokeShape="RoundRectangle 12">
+
+                    <VerticalStackLayout Spacing="12">
+
+                        <Label Text="Últimas vendas"
+                               FontSize="19"
+                               FontAttributes="Bold"
+                               TextColor="#172B4D"/>
+
+                        <Label Text="Nenhuma venda registrada."
+                               FontSize="14"
+                               TextColor="#64748B"/>
+
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,220 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="InfoTechSys.Views.FinanceiroPage"
+    Title="Financeiro"
+    BackgroundColor="#F1F4F9">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <VerticalStackLayout Spacing="5">
+                <Label
+                    Text="Painel Financeiro"
+                    FontSize="26"
+                    FontAttributes="Bold"
+                    TextColor="#172B4D"/>
+
+                <Label
+                    Text="Acompanhe as movimentações financeiras da loja."
+                    FontSize="13"
+                    TextColor="#64748B"/>
+            </VerticalStackLayout>
+
+            <Border
+                BackgroundColor="#172B4D"
+                Padding="20"
+                StrokeShape="RoundRectangle 14">
+
+                <VerticalStackLayout Spacing="8">
+                    <Label
+                        Text="SALDO FINANCEIRO"
+                        FontSize="13"
+                        TextColor="#CBD5E1"/>
+
+                    <Label
+                        x:Name="SaldoLabel"
+                        Text="R$ 0,00"
+                        FontSize="30"
+                        FontAttributes="Bold"
+                        TextColor="White"/>
+
+                    <Label
+                        Text="Total recebido menos total pago"
+                        FontSize="11"
+                        TextColor="#CBD5E1"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label
+                Text="Contas a Pagar"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="#172B4D"/>
+
+            <Grid
+                ColumnDefinitions="*,*"
+                RowDefinitions="Auto,Auto"
+                ColumnSpacing="12"
+                RowSpacing="12">
+
+                <Border Grid.Row="0" Grid.Column="0"
+                        BackgroundColor="White"
+                        Padding="15"
+                        Stroke="#E2E8F0"
+                        StrokeShape="RoundRectangle 12">
+
+                    <VerticalStackLayout Spacing="7">
+                        <Label Text="Total a pagar"
+                               TextColor="#64748B"/>
+                        <Label x:Name="TotalPagarLabel"
+                               Text="R$ 0,00"
+                               FontSize="19"
+                               FontAttributes="Bold"
+                               TextColor="#172B4D"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="0" Grid.Column="1"
+                        BackgroundColor="White"
+                        Padding="15"
+                        Stroke="#E2E8F0"
+                        StrokeShape="RoundRectangle 12">
+
+                    <VerticalStackLayout Spacing="7">
+                        <Label Text="Pendentes"
+                               TextColor="#64748B"/>
+                        <Label x:Name="PendentePagarLabel"
+                               Text="R$ 0,00"
+                               FontSize="19"
+                               FontAttributes="Bold"
+                               TextColor="#D97706"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="0"
+                        BackgroundColor="White"
+                        Padding="15"
+                        Stroke="#E2E8F0"
+                        StrokeShape="RoundRectangle 12">
+
+                    <VerticalStackLayout Spacing="7">
+                        <Label Text="Vencidas"
+                               TextColor="#64748B"/>
+                        <Label x:Name="VencidoPagarLabel"
+                               Text="R$ 0,00"
+                               FontSize="19"
+                               FontAttributes="Bold"
+                               TextColor="#DC2626"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="1"
+                        BackgroundColor="White"
+                        Padding="15"
+                        Stroke="#E2E8F0"
+                        StrokeShape="RoundRectangle 12">
+
+                    <VerticalStackLayout Spacing="7">
+                        <Label Text="Total pago"
+                               TextColor="#64748B"/>
+                        <Label x:Name="TotalPagoLabel"
+                               Text="R$ 0,00"
+                               FontSize="19"
+                               FontAttributes="Bold"
+                               TextColor="#15803D"/>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Label
+                Text="Contas a Receber"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="#172B4D"/>
+
+            <Grid
+                ColumnDefinitions="*,*"
+                RowDefinitions="Auto,Auto"
+                ColumnSpacing="12"
+                RowSpacing="12">
+
+                <Border Grid.Row="0" Grid.Column="0"
+                        BackgroundColor="White"
+                        Padding="15"
+                        Stroke="#E2E8F0"
+                        StrokeShape="RoundRectangle 12">
+
+                    <VerticalStackLayout Spacing="7">
+                        <Label Text="Total a receber"
+                               TextColor="#64748B"/>
+                        <Label x:Name="TotalReceberLabel"
+                               Text="R$ 0,00"
+                               FontSize="19"
+                               FontAttributes="Bold"
+                               TextColor="#172B4D"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="0" Grid.Column="1"
+                        BackgroundColor="White"
+                        Padding="15"
+                        Stroke="#E2E8F0"
+                        StrokeShape="RoundRectangle 12">
+
+                    <VerticalStackLayout Spacing="7">
+                        <Label Text="Pendentes"
+                               TextColor="#64748B"/>
+                        <Label x:Name="PendenteReceberLabel"
+                               Text="R$ 0,00"
+                               FontSize="19"
+                               FontAttributes="Bold"
+                               TextColor="#D97706"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="0"
+                        BackgroundColor="White"
+                        Padding="15"
+                        Stroke="#E2E8F0"
+                        StrokeShape="RoundRectangle 12">
+
+                    <VerticalStackLayout Spacing="7">
+                        <Label Text="Vencidas"
+                               TextColor="#64748B"/>
+                        <Label x:Name="VencidoReceberLabel"
+                               Text="R$ 0,00"
+                               FontSize="19"
+                               FontAttributes="Bold"
+                               TextColor="#DC2626"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="1"
+                        BackgroundColor="White"
+                        Padding="15"
+                        Stroke="#E2E8F0"
+                        StrokeShape="RoundRectangle 12">
+
+                    <VerticalStackLayout Spacing="7">
+                        <Label Text="Total recebido"
+                               TextColor="#64748B"/>
+                        <Label x:Name="TotalRecebidoLabel"
+                               Text="R$ 0,00"
+                               FontSize="19"
+                               FontAttributes="Bold"
+                               TextColor="#15803D"/>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Label
+                Text="Resumo dos valores cadastrados no sistema."
+                FontSize="12"
+                TextColor="#64748B"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

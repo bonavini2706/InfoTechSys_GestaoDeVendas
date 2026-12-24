@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="InfoTechSys.Views.MovimentacaoEstoquePage"
+    Title="Movimentação de Estoque"
+    BackgroundColor="#F1F4F9">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="18">
+
+            <Label
+                Text="Movimentação de Estoque"
+                FontSize="25"
+                FontAttributes="Bold"
+                TextColor="#172B4D"/>
+
+            <Label
+                Text="Registre entradas e saídas de produtos."
+                FontSize="14"
+                TextColor="#64748B"/>
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                StrokeThickness="1"
+                Padding="18">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Nova movimentação"
+                        FontSize="19"
+                        FontAttributes="Bold"
+                        TextColor="#172B4D"/>
+
+                    <Label Text="Produto" TextColor="#334155"/>
+
+                    <Picker
+                        x:Name="ProdutoPicker"
+                        Title="Selecione um produto"
+                        ItemDisplayBinding="{Binding Nome}"/>
+
+                    <Label Text="Tipo de movimentação"
+                           TextColor="#334155"/>
+
+                    <Picker
+                        x:Name="TipoPicker"
+                        Title="Selecione o tipo">
+                        <Picker.Items>
+                            <x:String>Entrada</x:String>
+                            <x:String>Saída</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Label Text="Quantidade" TextColor="#334155"/>
+
+                    <Entry
+                        x:Name="QuantidadeEntry"
+                        Placeholder="Digite a quantidade"
+                        Keyboard="Numeric"/>
+
+                    <Label Text="Motivo" TextColor="#334155"/>
+
+                    <Picker
+                        x:Name="MotivoPicker"
+                        Title="Selecione o motivo">
+                        <Picker.Items>
+                            <x:String>Compra</x:String>
+                            <x:String>Venda</x:String>
+                            <x:String>Devolução</x:String>
+                            <x:String>Perda</x:String>
+                            <x:String>Ajuste de estoque</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Label Text="Observação" TextColor="#334155"/>
+
+                    <Editor
+                        x:Name="ObservacaoEditor"
+                        Placeholder="Observações adicionais"
+                        HeightRequest="90"
+                        AutoSize="TextChanges"/>
+
+                    <Button
+                        x:Name="SalvarButton"
+                        Text="REGISTRAR MOVIMENTAÇÃO"
+                        BackgroundColor="#2563EB"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="8"
+                        HeightRequest="50"
+                        Clicked="OnSalvarClicked"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Label
+                Text="Histórico de movimentações"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="#172B4D"/>
+
+            <CollectionView
+                x:Name="MovimentacoesCollection"
+                SelectionMode="None">
+
+                <CollectionView.EmptyView>
+                    <Label
+                        Text="Nenhuma movimentação registrada."
+                        TextColor="#64748B"
+                        HorizontalOptions="Center"
+                        Margin="10"/>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border
+                            BackgroundColor="White"
+                            Stroke="#E2E8F0"
+                            Padding="12"
+                            Margin="0,5">
+
+                            <VerticalStackLayout Spacing="5">
+
+                                <Label
+                                    Text="{Binding ProdutoNome}"
+                                    FontAttributes="Bold"
+                                    FontSize="16"
+                                    TextColor="#172B4D"/>
+
+                                <Label
+                                    Text="{Binding Descricao}"
+                                    FontSize="13"
+                                    TextColor="#475569"/>
+
+                                <Label
+                                    Text="{Binding DataFormatada}"
+                                    FontSize="12"
+                                    TextColor="#64748B"/>
+
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

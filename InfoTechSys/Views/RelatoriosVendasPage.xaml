@@ -1,0 +1,241 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="InfoTechSys.Views.RelatoriosVendasPage"
+    Title="Relatórios de Vendas"
+    BackgroundColor="#F1F4F9">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="18">
+
+            <Label
+                Text="Relatórios de Vendas"
+                FontSize="26"
+                FontAttributes="Bold"
+                TextColor="#172B4D"/>
+
+            <Label
+                Text="Consulte vendas, faturamento, produtos e clientes."
+                FontSize="14"
+                TextColor="#64748B"/>
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                StrokeThickness="1"
+                Padding="15"
+                StrokeShape="RoundRectangle 12">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Filtro por período"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="#172B4D"/>
+
+                    <Label Text="Data inicial" TextColor="#334155"/>
+                    <DatePicker
+                        x:Name="DataInicialPicker"
+                        Format="dd/MM/yyyy"/>
+
+                    <Label Text="Data final" TextColor="#334155"/>
+                    <DatePicker
+                        x:Name="DataFinalPicker"
+                        Format="dd/MM/yyyy"/>
+
+                    <Button
+                        Text="Consultar Vendas"
+                        Clicked="OnConsultarClicked"
+                        BackgroundColor="#2563EB"
+                        TextColor="White"
+                        CornerRadius="8"/>
+
+                    <Button
+                        Text="📊 Exportar para Excel"
+                        Clicked="OnExportarExcelClicked"
+                        BackgroundColor="#16A34A"
+                        TextColor="White"
+                        CornerRadius="8"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Label
+                Text="Indicadores de vendas"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="#172B4D"/>
+
+            <Grid
+                ColumnDefinitions="*,*"
+                RowDefinitions="Auto,Auto"
+                ColumnSpacing="12"
+                RowSpacing="12">
+
+                <Border Grid.Row="0" Grid.Column="0"
+                    BackgroundColor="White"
+                    Padding="15"
+                    Stroke="#E2E8F0"
+                    StrokeShape="RoundRectangle 12">
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Total de vendas" TextColor="#64748B"/>
+                        <Label
+                            x:Name="QuantidadeVendasLabel"
+                            Text="0"
+                            FontSize="24"
+                            FontAttributes="Bold"
+                            TextColor="#172B4D"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="0" Grid.Column="1"
+                    BackgroundColor="White"
+                    Padding="15"
+                    Stroke="#E2E8F0"
+                    StrokeShape="RoundRectangle 12">
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Faturamento" TextColor="#64748B"/>
+                        <Label
+                            x:Name="FaturamentoLabel"
+                            Text="R$ 0,00"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="#16A34A"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="0"
+                    BackgroundColor="White"
+                    Padding="15"
+                    Stroke="#E2E8F0"
+                    StrokeShape="RoundRectangle 12">
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Ticket médio" TextColor="#64748B"/>
+                        <Label
+                            x:Name="TicketMedioLabel"
+                            Text="R$ 0,00"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="#2563EB"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="1"
+                    BackgroundColor="White"
+                    Padding="15"
+                    Stroke="#E2E8F0"
+                    StrokeShape="RoundRectangle 12">
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Quantidade de itens" TextColor="#64748B"/>
+                        <Label
+                            x:Name="QuantidadeItensLabel"
+                            Text="0"
+                            FontSize="24"
+                            FontAttributes="Bold"
+                            TextColor="#172B4D"/>
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <Label
+                Text="Produtos mais vendidos"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="#172B4D"/>
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                Padding="12"
+                StrokeShape="RoundRectangle 12">
+
+                <CollectionView
+                    x:Name="ProdutosCollection"
+                    EmptyView="Nenhum produto vendido no período.">
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid
+                                ColumnDefinitions="*,Auto"
+                                Padding="8">
+
+                                <VerticalStackLayout Grid.Column="0">
+                                    <Label
+                                        Text="{Binding Nome}"
+                                        FontAttributes="Bold"
+                                        TextColor="#172B4D"/>
+                                    <Label
+                                        Text="{Binding QuantidadeFormatada}"
+                                        FontSize="12"
+                                        TextColor="#64748B"/>
+                                </VerticalStackLayout>
+
+                                <Label
+                                    Grid.Column="1"
+                                    Text="{Binding TotalFormatado}"
+                                    FontAttributes="Bold"
+                                    TextColor="#16A34A"
+                                    VerticalOptions="Center"/>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+            </Border>
+
+            <Label
+                Text="Clientes que mais compraram"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="#172B4D"/>
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                Padding="12"
+                StrokeShape="RoundRectangle 12">
+
+                <CollectionView
+                    x:Name="ClientesCollection"
+                    EmptyView="Nenhum cliente identificado no período.">
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid
+                                ColumnDefinitions="*,Auto"
+                                Padding="8">
+
+                                <VerticalStackLayout Grid.Column="0">
+                                    <Label
+                                        Text="{Binding Nome}"
+                                        FontAttributes="Bold"
+                                        TextColor="#172B4D"/>
+                                    <Label
+                                        Text="{Binding QuantidadeVendasFormatada}"
+                                        FontSize="12"
+                                        TextColor="#64748B"/>
+                                </VerticalStackLayout>
+
+                                <Label
+                                    Grid.Column="1"
+                                    Text="{Binding TotalFormatado}"
+                                    FontAttributes="Bold"
+                                    TextColor="#2563EB"
+                                    VerticalOptions="Center"/>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

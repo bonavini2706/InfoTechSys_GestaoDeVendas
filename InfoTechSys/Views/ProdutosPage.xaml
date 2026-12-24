@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="InfoTechSys.Views.ProdutosPage"
+    Title="Produtos"
+    BackgroundColor="#F1F4F9">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Cadastro de Produtos"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="#172B4D"/>
+
+            <Label Text="Gerencie os produtos da loja"
+                   TextColor="#64748B"/>
+
+            <Border BackgroundColor="White"
+                    Padding="18"
+                    Stroke="#E2E8F0"
+                    StrokeShape="RoundRectangle 12">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Dados do produto"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="#172B4D"/>
+
+                    <Entry x:Name="CodigoEntry"
+                           Placeholder="Código do produto"/>
+
+                    <Entry x:Name="CodigoBarrasEntry"
+                           Placeholder="Código de barras"/>
+
+                    <Entry x:Name="NomeEntry"
+                           Placeholder="Nome do produto"/>
+
+                    <Picker x:Name="CategoriaPicker"
+                            Title="Selecione a categoria">
+                        <Picker.Items>
+                            <x:String>Computador</x:String>
+                            <x:String>Notebook</x:String>
+                            <x:String>Monitor</x:String>
+                            <x:String>Processador</x:String>
+                            <x:String>Placa de vídeo</x:String>
+                            <x:String>Memória RAM</x:String>
+                            <x:String>Armazenamento</x:String>
+                            <x:String>Periféricos</x:String>
+                            <x:String>Acessórios</x:String>
+                            <x:String>Outros</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Entry x:Name="FabricanteEntry"
+                           Placeholder="Fabricante"/>
+
+                    <Entry x:Name="ModeloEntry"
+                           Placeholder="Modelo"/>
+
+                    <Entry x:Name="PrecoCustoEntry"
+                           Placeholder="Preço de custo (ex.: 2500,00)"
+                           Keyboard="Numeric"/>
+
+                    <Entry x:Name="PrecoVendaEntry"
+                           Placeholder="Preço de venda (ex.: 3299,00)"
+                           Keyboard="Numeric"/>
+
+                    <Entry x:Name="QuantidadeEntry"
+                           Placeholder="Quantidade em estoque"
+                           Keyboard="Numeric"/>
+
+                    <Entry x:Name="EstoqueMinimoEntry"
+                           Placeholder="Estoque mínimo"
+                           Keyboard="Numeric"/>
+
+                    <Entry x:Name="GarantiaEntry"
+                           Placeholder="Garantia em meses"
+                           Keyboard="Numeric"/>
+
+                    <Button Text="SALVAR PRODUTO"
+                            BackgroundColor="#2855A6"
+                            TextColor="White"
+                            Clicked="OnSalvarClicked"/>
+
+                    <Button Text="NOVO / LIMPAR"
+                            BackgroundColor="#64748B"
+                            TextColor="White"
+                            Clicked="OnLimparClicked"/>
+
+                    <Button Text="EXCLUIR PRODUTO"
+                            BackgroundColor="#DC2626"
+                            TextColor="White"
+                            Clicked="OnExcluirClicked"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Produtos cadastrados"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#172B4D"/>
+
+            <SearchBar x:Name="PesquisaEntry"
+                       Placeholder="Pesquisar produto..."
+                       TextChanged="OnPesquisaChanged"/>
+
+            <CollectionView x:Name="ProdutosCollection"
+                            SelectionMode="Single"
+                            SelectionChanged="OnProdutoSelecionado">
+
+                <CollectionView.EmptyView>
+                    <Label Text="Nenhum produto cadastrado."
+                           TextColor="#64748B"
+                           HorizontalOptions="Center"
+                           Margin="10"/>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="White"
+                                Padding="12"
+                                Margin="0,5"
+                                Stroke="#E2E8F0"
+                                StrokeShape="RoundRectangle 10">
+
+                            <VerticalStackLayout Spacing="5">
+
+                                <Label Text="{Binding Nome}"
+                                       FontAttributes="Bold"
+                                       FontSize="16"
+                                       TextColor="#172B4D"/>
+
+                                <Label Text="{Binding Codigo,
+                                       StringFormat='Código: {0}'}"
+                                       TextColor="#64748B"/>
+
+                                <Label Text="{Binding Categoria}"
+                                       TextColor="#64748B"/>
+
+                                <Label Text="{Binding PrecoVenda,
+                                       StringFormat='Venda: R$ {0:N2}'}"
+                                       TextColor="#15803D"
+                                       FontAttributes="Bold"/>
+								
+								<Label Text="{Binding Quantidade,
+								       StringFormat='Estoque: {0} unidades'}"
+								       TextColor="#475569"/>
+								
+								<Label Text="{Binding SituacaoEstoque}"
+                                       FontAttributes="Bold"
+                                       FontSize="13"
+                                       TextColor="#15803D">
+
+									<Label.Triggers>
+
+										<DataTrigger TargetType="Label"
+													 Binding="{Binding SituacaoEstoque}"
+													 Value="ESTOQUE BAIXO">
+
+											<Setter Property="TextColor"
+													Value="#D97706"/>
+
+										</DataTrigger>
+
+										<DataTrigger TargetType="Label"
+													 Binding="{Binding SituacaoEstoque}"
+													 Value="SEM ESTOQUE">
+
+											<Setter Property="TextColor"
+													Value="#DC2626"/>
+
+										</DataTrigger>
+
+									</Label.Triggers>
+
+								</Label>
+
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

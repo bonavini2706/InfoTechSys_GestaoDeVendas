@@ -1,0 +1,10 @@
+0000000000000000000000000000000000000000 47b26bbd5d60a372ad1756264c66ec70467b4e44 Bruno <brunobonavini@hotmail.com> 1797783480 -0300	branch: Created from 47b26bbd5d60a372ad1756264c66ec70467b4e44
+47b26bbd5d60a372ad1756264c66ec70467b4e44 b7f8b714bb5c9cdcb047cdd0b146eb2d91ceea23 Bruno <brunobonavini@hotmail.com> 1797793904 -0300	revert: Revert "teste"
+b7f8b714bb5c9cdcb047cdd0b146eb2d91ceea23 fc20d12def105e67694d769aab79da6bf077dbb5 Bruno <brunobonavini@hotmail.com> 1797794944 -0300	commit: Criar projeto
+fc20d12def105e67694d769aab79da6bf077dbb5 791d1d0c0a74deddd3030e3b865fde3ff75a1291 Bruno <brunobonavini@hotmail.com> 1797795373 -0300	commit: Criando projeto
+791d1d0c0a74deddd3030e3b865fde3ff75a1291 90e57538709c8cece33697a60cce8ede20c02639 Bruno <brunobonavini@hotmail.com> 1797891701 -0300	commit: Unificado relátorio financeiro e vendas, contas a pagar e receber no dashboard
+90e57538709c8cece33697a60cce8ede20c02639 eecc913e4fae3d7c97dfcb292512ca61ee4c5eff Bruno <brunobonavini@hotmail.com> 1797945805 -0300	commit: Modificações
+eecc913e4fae3d7c97dfcb292512ca61ee4c5eff c4dc814792051aa953006cae32c82c748b9f78ae Bruno <brunobonavini@hotmail.com> 1797948974 -0300	pull --rebase (finish): refs/heads/dev onto ad2ef91dfe789c512fefbfb30ff279c2fd20eab5
+c4dc814792051aa953006cae32c82c748b9f78ae c4dc814792051aa953006cae32c82c748b9f78ae Bruno <brunobonavini@hotmail.com> 1798130599 -0300	Branch: renamed refs/heads/dev to refs/heads/main
+c4dc814792051aa953006cae32c82c748b9f78ae c4dc814792051aa953006cae32c82c748b9f78ae Bruno <brunobonavini@hotmail.com> 1798130767 -0300	Branch: renamed refs/heads/main to refs/heads/main
+c4dc814792051aa953006cae32c82c748b9f78ae c4dc814792051aa953006cae32c82c748b9f78ae Bruno <brunobonavini@hotmail.com> 1798130972 -0300	Branch: renamed refs/heads/main to refs/heads/main

@@ -1,0 +1,347 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="InfoTechSys.Views.ConfiguracoesPage"
+    Title="Configurações"
+    BackgroundColor="#F3F6FA">
+
+	<ScrollView>
+		<VerticalStackLayout Padding="20" Spacing="18">
+
+			<Label
+                Text="CONFIGURAÇÕES DO SISTEMA"
+                FontSize="24"
+                FontAttributes="Bold"
+                TextColor="#172B4D"/>
+
+			<Label
+                Text="Gerencie a empresa, o funcionamento do sistema e os acessos dos usuários."
+                FontSize="14"
+                TextColor="Gray"/>
+
+		
+			<Frame BackgroundColor="White"
+                   CornerRadius="12"
+                   Padding="18">
+
+				<VerticalStackLayout Spacing="12">
+
+					<Label Text="Configurações de Estoque"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="#172B4D"/>
+
+					<Label Text="Quantidade mínima padrão"
+                           FontAttributes="Bold"/>
+
+					<Entry x:Name="EstoqueMinimoEntry"
+                           Placeholder="Ex.: 5"
+                           Keyboard="Numeric"/>
+
+					<Grid ColumnDefinitions="*,Auto">
+						<Label Text="Alertar quando o estoque estiver baixo"
+                               VerticalOptions="Center"/>
+						<Switch x:Name="AlertaEstoqueSwitch"
+                                Grid.Column="1"
+                                IsToggled="True"/>
+					</Grid>
+
+					<Grid ColumnDefinitions="*,Auto">
+						<Label Text="Permitir vendas sem estoque"
+                               VerticalOptions="Center"/>
+						<Switch x:Name="VendaSemEstoqueSwitch"
+                                Grid.Column="1"/>
+					</Grid>
+
+				</VerticalStackLayout>
+			</Frame>
+
+			<Frame BackgroundColor="White"
+                   CornerRadius="12"
+                   Padding="18">
+
+				<VerticalStackLayout Spacing="12">
+
+					<Label Text="Configurações de Vendas"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="#172B4D"/>
+
+					<Grid ColumnDefinitions="*,Auto">
+						<Label Text="Permitir descontos nas vendas"
+                               VerticalOptions="Center"/>
+						<Switch x:Name="PermitirDescontoSwitch"
+                                Grid.Column="1"
+                                IsToggled="True"/>
+					</Grid>
+
+					<Label Text="Desconto máximo permitido (%)"
+                           FontAttributes="Bold"/>
+
+					<Entry x:Name="DescontoMaximoEntry"
+                           Placeholder="Ex.: 10"
+                           Keyboard="Numeric"/>
+
+				</VerticalStackLayout>
+			</Frame>
+
+			<Button
+                Text="SALVAR CONFIGURAÇÕES GERAIS"
+                Clicked="OnSalvarClicked"
+                BackgroundColor="#2563EB"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="10"
+                HeightRequest="50"/>
+
+			<Frame BackgroundColor="White"
+                   CornerRadius="12"
+                   Padding="18">
+
+				<VerticalStackLayout Spacing="14">
+
+					<Label Text="Gerenciamento de Usuários"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#172B4D"/>
+
+					<Label Text="Cadastre usuários e defina quais funcionalidades poderão acessar."
+                           FontSize="13"
+                           TextColor="Gray"/>
+
+					<BoxView HeightRequest="1"
+                             Color="#E1E6EF"/>
+
+					<Label Text="Dados do Usuário"
+                           FontSize="17"
+                           FontAttributes="Bold"
+                           TextColor="#172B4D"/>
+
+					<Entry x:Name="NomeUsuarioEntry"
+                           Placeholder="Nome completo"/>
+
+					<Entry x:Name="LoginUsuarioEntry"
+                           Placeholder="Nome de usuário (login)"/>
+
+					<Entry x:Name="SenhaUsuarioEntry"
+                           Placeholder="Senha (mínimo 8 caracteres)"
+                           IsPassword="True"/>
+
+					<Label Text="Perfil: Usuário padrão"
+                           FontAttributes="Bold"
+                           TextColor="#2563EB"/>
+
+					<Label Text="O perfil Administrador é exclusivo e não pode ser criado por esta tela."
+                           FontSize="12"
+                           TextColor="Gray"/>
+
+					<BoxView HeightRequest="1"
+                             Color="#E1E6EF"/>
+
+					<Label Text="Permissões de Acesso"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#172B4D"/>
+
+					<Label Text="Ative ou desative cada módulo para este usuário."
+                           FontSize="13"
+                           TextColor="Gray"/>
+
+					<Grid ColumnDefinitions="*,Auto"
+                          Padding="4">
+						<Label Text="Vendas"
+                               VerticalOptions="Center"/>
+						<Switch x:Name="PermissaoVendasSwitch"
+                                Grid.Column="1"
+                                IsToggled="True"/>
+					</Grid>
+
+					<Grid ColumnDefinitions="*,Auto"
+                          Padding="4">
+						<Label Text="Produtos"
+                               VerticalOptions="Center"/>
+						<Switch x:Name="PermissaoProdutosSwitch"
+                                Grid.Column="1"
+                                IsToggled="True"/>
+					</Grid>
+
+					<Grid ColumnDefinitions="*,Auto"
+                          Padding="4">
+						<Label Text="Fornecedores"
+                               VerticalOptions="Center"/>
+						<Switch x:Name="PermissaoFornecedoresSwitch"
+                                Grid.Column="1"
+                                IsToggled="True"/>
+					</Grid>
+
+					<Grid ColumnDefinitions="*,Auto"
+                          Padding="4">
+						<Label Text="Clientes"
+                               VerticalOptions="Center"/>
+						<Switch x:Name="PermissaoClientesSwitch"
+                                Grid.Column="1"/>
+					</Grid>
+
+					<Grid ColumnDefinitions="*,Auto"
+                          Padding="4">
+						<Label Text="Controle de Estoque"
+                               VerticalOptions="Center"/>
+						<Switch x:Name="PermissaoEstoqueSwitch"
+                                Grid.Column="1"/>
+					</Grid>
+
+					<Grid ColumnDefinitions="*,Auto"
+                          Padding="4">
+						<Label Text="Movimentação de Estoque"
+                               VerticalOptions="Center"/>
+						<Switch x:Name="PermissaoMovimentacoesSwitch"
+                                Grid.Column="1"/>
+					</Grid>
+
+					<Grid ColumnDefinitions="*,Auto"
+                          Padding="4">
+						<Label Text="Histórico de Vendas"
+                               VerticalOptions="Center"/>
+						<Switch x:Name="PermissaoHistoricoSwitch"
+                                Grid.Column="1"/>
+					</Grid>
+
+					<Grid ColumnDefinitions="*,Auto"
+                          Padding="4">
+						<Label Text="Financeiro"
+                               VerticalOptions="Center"/>
+						<Switch x:Name="PermissaoFinanceiroSwitch"
+                                Grid.Column="1"/>
+					</Grid>
+
+					<Grid ColumnDefinitions="*,Auto"
+                          Padding="4">
+						<Label Text="Contas a Pagar"
+                               VerticalOptions="Center"/>
+						<Switch x:Name="PermissaoContasPagarSwitch"
+                                Grid.Column="1"/>
+					</Grid>
+
+					<Grid ColumnDefinitions="*,Auto"
+                          Padding="4">
+						<Label Text="Contas a Receber"
+                               VerticalOptions="Center"/>
+						<Switch x:Name="PermissaoContasReceberSwitch"
+                                Grid.Column="1"/>
+					</Grid>
+
+					<Grid ColumnDefinitions="*,Auto"
+                          Padding="4">
+						<Label Text="Relatórios de Vendas"
+                               VerticalOptions="Center"/>
+						<Switch x:Name="PermissaoRelatoriosVendasSwitch"
+                                Grid.Column="1"/>
+					</Grid>
+
+					<Grid ColumnDefinitions="*,Auto"
+                          Padding="4">
+						<Label Text="Relatórios Financeiros"
+                               VerticalOptions="Center"/>
+						<Switch x:Name="PermissaoRelatoriosFinanceirosSwitch"
+                                Grid.Column="1"/>
+					</Grid>
+
+					<Label Text="Configurações e gerenciamento de usuários permanecem exclusivos do administrador."
+                           FontSize="12"
+                           TextColor="#B45309"/>
+
+					<Button
+                        Text="SALVAR USUÁRIO"
+                        Clicked="OnSalvarUsuarioClicked"
+                        BackgroundColor="#198754"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="8"
+                        HeightRequest="48"/>
+
+					<Button
+                        Text="LIMPAR FORMULÁRIO"
+                        Clicked="OnLimparUsuarioClicked"
+                        BackgroundColor="#64748B"
+                        TextColor="White"
+                        CornerRadius="8"/>
+
+				</VerticalStackLayout>
+			</Frame>
+
+			<Label Text="Usuários Cadastrados"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#172B4D"/>
+
+			<CollectionView
+                x:Name="UsuariosCollection"
+                SelectionMode="None">
+
+				<CollectionView.EmptyView>
+					<Label Text="Nenhum usuário cadastrado."
+                           Padding="20"
+                           HorizontalOptions="Center"
+                           TextColor="Gray"/>
+				</CollectionView.EmptyView>
+
+				<CollectionView.ItemTemplate>
+					<DataTemplate>
+
+						<Frame BackgroundColor="White"
+                               CornerRadius="10"
+                               Padding="14"
+                               Margin="0,5">
+
+							<VerticalStackLayout Spacing="8">
+
+								<Label Text="{Binding Nome}"
+                                       FontAttributes="Bold"
+                                       FontSize="16"
+                                       TextColor="#172B4D"/>
+
+								<Label Text="{Binding Login,
+                                               StringFormat='Login: {0}'}"
+                                       FontSize="13"/>
+
+								<Label Text="{Binding Perfil,
+                                               StringFormat='Perfil: {0}'}"
+                                       FontSize="13"/>
+
+								<Label Text="{Binding Status}"
+                                       FontAttributes="Bold"
+                                       TextColor="{Binding CorStatus}"/>
+
+								<HorizontalStackLayout Spacing="8">
+
+									<Button
+                                        Text="Editar"
+                                        CommandParameter="{Binding .}"
+                                        Clicked="OnEditarUsuarioClicked"
+                                        BackgroundColor="#2563EB"
+                                        TextColor="White"
+                                        HorizontalOptions="FillAndExpand"/>
+
+									<Button
+                                        Text="Desativar"
+                                        CommandParameter="{Binding .}"
+                                        Clicked="OnDesativarUsuarioClicked"
+                                        BackgroundColor="#DC2626"
+                                        TextColor="White"
+                                        HorizontalOptions="FillAndExpand"/>
+
+								</HorizontalStackLayout>
+
+							</VerticalStackLayout>
+						</Frame>
+
+					</DataTemplate>
+				</CollectionView.ItemTemplate>
+
+			</CollectionView>
+
+		</VerticalStackLayout>
+	</ScrollView>
+
+</ContentPage>

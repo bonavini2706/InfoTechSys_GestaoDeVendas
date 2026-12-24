@@ -1,0 +1,188 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="InfoTechSys.Views.HistoricoVendasPage"
+    Title="Histórico de Vendas"
+    BackgroundColor="#F1F4F9">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="18">
+
+            <Label
+                Text="Histórico de Vendas"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#172B4D"/>
+
+            <Label
+                Text="Consulte as vendas realizadas no sistema."
+                FontSize="14"
+                TextColor="#667085"/>
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+
+                <Border
+                    Grid.Column="0"
+                    BackgroundColor="White"
+                    Stroke="#E0E5ED"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="12">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Vendas"
+                               FontSize="12"
+                               TextColor="#667085"/>
+                        <Label x:Name="TotalVendasLabel"
+                               Text="0"
+                               FontSize="23"
+                               FontAttributes="Bold"
+                               TextColor="#2463EB"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Column="1"
+                    BackgroundColor="White"
+                    Stroke="#E0E5ED"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="12">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Faturamento"
+                               FontSize="12"
+                               TextColor="#667085"/>
+                        <Label x:Name="FaturamentoLabel"
+                               Text="R$ 0,00"
+                               FontSize="17"
+                               FontAttributes="Bold"
+                               TextColor="#16803C"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Column="2"
+                    BackgroundColor="White"
+                    Stroke="#E0E5ED"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="12">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Canceladas"
+                               FontSize="12"
+                               TextColor="#667085"/>
+                        <Label x:Name="CanceladasLabel"
+                               Text="0"
+                               FontSize="23"
+                               FontAttributes="Bold"
+                               TextColor="#B42318"/>
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#E0E5ED"
+                StrokeShape="RoundRectangle 10"
+                Padding="12">
+
+                <Entry
+                    x:Name="PesquisaEntry"
+                    Placeholder="Pesquisar por número ou cliente..."
+                    TextChanged="OnPesquisaChanged"/>
+            </Border>
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#E0E5ED"
+                StrokeShape="RoundRectangle 12"
+                Padding="15">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Vendas realizadas"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="#172B4D"/>
+
+                    <CollectionView
+                        x:Name="VendasCollection"
+                        HeightRequest="450"
+                        SelectionMode="None"
+                        EmptyView="Nenhuma venda encontrada.">
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+
+                                <Border
+                                    Stroke="#E0E5ED"
+                                    StrokeShape="RoundRectangle 8"
+                                    Padding="12"
+                                    Margin="0,5">
+
+                                    <VerticalStackLayout Spacing="6">
+
+                                        <Grid ColumnDefinitions="*,Auto">
+
+                                            <Label
+                                                Text="{Binding NumeroVenda}"
+                                                FontAttributes="Bold"
+                                                TextColor="#172B4D"/>
+
+                                            <Label
+                                                Grid.Column="1"
+                                                Text="{Binding Status}"
+                                                FontSize="12"
+                                                TextColor="#16803C"/>
+                                        </Grid>
+
+                                        <Label
+                                            Text="{Binding ClienteNome}"
+                                            TextColor="#475467"/>
+
+                                        <Label
+                                            Text="{Binding DataFormatada}"
+                                            FontSize="12"
+                                            TextColor="#667085"/>
+
+                                        <Grid ColumnDefinitions="*,Auto">
+
+                                            <Label
+                                                Text="Total da venda"
+                                                FontAttributes="Bold"
+                                                TextColor="#172B4D"/>
+
+                                            <Label
+                                                Grid.Column="1"
+                                                Text="{Binding TotalFormatado}"
+                                                FontAttributes="Bold"
+                                                TextColor="#16803C"/>
+
+                                        </Grid>
+
+										<Button
+                                                Text="Cancelar Venda"
+                                                Clicked="OnCancelarVendaClicked"
+                                                IsVisible="{Binding PodeCancelar}"
+                                                BackgroundColor="#B42318"
+                                                TextColor="White"
+                                                FontAttributes="Bold"
+                                                CornerRadius="8"
+                                                HeightRequest="42"/>
+
+                                    </VerticalStackLayout>
+
+                                </Border>
+
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+
+                    </CollectionView>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

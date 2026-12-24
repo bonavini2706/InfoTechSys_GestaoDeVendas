@@ -1,0 +1,211 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="InfoTechSys.Views.FornecedoresPage"
+    Title="Cadastro de Fornecedores"
+    BackgroundColor="#F1F4F9">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label
+                Text="Cadastro de Fornecedores"
+                FontSize="26"
+                FontAttributes="Bold"
+                TextColor="#172B4D"/>
+
+            <Label
+                Text="Cadastre e gerencie os fornecedores da loja."
+                FontSize="14"
+                TextColor="#64748B"/>
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                Padding="18"
+                StrokeShape="RoundRectangle 12">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Dados do fornecedor"
+                        FontSize="19"
+                        FontAttributes="Bold"
+                        TextColor="#172B4D"/>
+
+                    <Entry
+                        x:Name="RazaoSocialEntry"
+                        Placeholder="Razão social"
+                        MaxLength="150"/>
+
+                    <Entry
+                        x:Name="NomeFantasiaEntry"
+                        Placeholder="Nome fantasia"
+                        MaxLength="150"/>
+
+                    <Entry
+                        x:Name="CNPJEntry"
+                        Placeholder="CNPJ"
+                        Keyboard="Numeric"
+                        MaxLength="18"/>
+
+                    <Entry
+                        x:Name="InscricaoEstadualEntry"
+                        Placeholder="Inscrição estadual"
+                        MaxLength="30"/>
+
+                    <Entry
+                        x:Name="TelefoneEntry"
+                        Placeholder="Telefone"
+                        Keyboard="Telephone"
+                        MaxLength="20"/>
+
+                    <Entry
+                        x:Name="WhatsAppEntry"
+                        Placeholder="WhatsApp"
+                        Keyboard="Telephone"
+                        MaxLength="20"/>
+
+                    <Entry
+                        x:Name="EmailEntry"
+                        Placeholder="E-mail"
+                        Keyboard="Email"
+                        MaxLength="150"/>
+
+                    <Entry
+                        x:Name="ContatoEntry"
+                        Placeholder="Pessoa de contato"
+                        MaxLength="100"/>
+
+                    <Label
+                        Text="Endereço"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        TextColor="#172B4D"/>
+
+                    <Entry
+                        x:Name="CEPEntry"
+                        Placeholder="CEP"
+                        Keyboard="Numeric"
+                        MaxLength="10"/>
+
+                    <Entry
+                        x:Name="EnderecoEntry"
+                        Placeholder="Rua / Avenida"
+                        MaxLength="150"/>
+
+                    <Entry
+                        x:Name="NumeroEntry"
+                        Placeholder="Número"
+                        MaxLength="10"/>
+
+                    <Entry
+                        x:Name="BairroEntry"
+                        Placeholder="Bairro"
+                        MaxLength="100"/>
+
+                    <Entry
+                        x:Name="CidadeEntry"
+                        Placeholder="Cidade"
+                        MaxLength="100"/>
+
+                    <Entry
+                        x:Name="EstadoEntry"
+                        Placeholder="Estado (UF)"
+                        MaxLength="2"/>
+
+                    <Editor
+                        x:Name="ObservacaoEditor"
+                        Placeholder="Observações"
+                        AutoSize="TextChanges"
+                        HeightRequest="90"
+                        MaxLength="500"/>
+
+                    <Button
+                        Text="Salvar Fornecedor"
+                        Clicked="OnSalvarClicked"
+                        BackgroundColor="#2563EB"
+                        TextColor="White"
+                        CornerRadius="8"/>
+
+                    <Button
+                        Text="Limpar Campos"
+                        Clicked="OnLimparClicked"
+                        BackgroundColor="#64748B"
+                        TextColor="White"
+                        CornerRadius="8"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Label
+                Text="Fornecedores cadastrados"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="#172B4D"/>
+
+            <SearchBar
+                x:Name="PesquisaEntry"
+                Placeholder="Pesquisar fornecedor..."
+                TextChanged="OnPesquisaChanged"/>
+
+            <CollectionView
+                x:Name="FornecedoresCollection"
+                EmptyView="Nenhum fornecedor cadastrado.">
+
+
+				<CollectionView.ItemTemplate>
+					<DataTemplate>
+						<Frame Padding="12"
+							   Margin="5"
+							   BorderColor="#DCE3EB"
+							   CornerRadius="10">
+
+							<VerticalStackLayout Spacing="8">
+
+								<Label Text="{Binding RazaoSocial}"
+									   FontAttributes="Bold"
+									   FontSize="16"
+									   TextColor="#172B4D"/>
+
+								<Label Text="{Binding CNPJ, StringFormat='CNPJ: {0}'}"
+									   FontSize="13"/>
+
+								<Label Text="{Binding Telefone, StringFormat='Telefone: {0}'}"
+									   FontSize="13"/>
+
+								<Label Text="{Binding Email, StringFormat='E-mail: {0}'}"
+									   FontSize="13"/>
+
+								<HorizontalStackLayout Spacing="10">
+
+									<Button Text="Editar"
+											BackgroundColor="#1976D2"
+											TextColor="White"
+											CornerRadius="8"
+											CommandParameter="{Binding .}"
+											Clicked="OnEditarClicked"
+											HorizontalOptions="FillAndExpand"/>
+
+									<Button Text="Excluir"
+											BackgroundColor="#D32F2F"
+											TextColor="White"
+											CornerRadius="8"
+											CommandParameter="{Binding .}"
+											Clicked="OnExcluirClicked"
+											HorizontalOptions="FillAndExpand"/>
+
+								</HorizontalStackLayout>
+
+							</VerticalStackLayout>
+						</Frame>
+					</DataTemplate>
+				</CollectionView.ItemTemplate>
+
+
+			</CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

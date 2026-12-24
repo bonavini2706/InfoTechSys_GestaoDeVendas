@@ -1,0 +1,201 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="InfoTechSys.Views.ContasPage"
+    Title="Contas"
+    BackgroundColor="#F3F6FA">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <VerticalStackLayout Grid.Row="0" Padding="20,15,20,10" Spacing="12">
+            <Label
+                Text="CONTROLE DE CONTAS"
+                FontSize="24"
+                FontAttributes="Bold"
+                TextColor="#172B4D"/>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button
+                    x:Name="AbaPagarButton"
+                    Grid.Column="0"
+                    Text="Contas a Pagar"
+                    Clicked="OnAbaPagarClicked"
+                    BackgroundColor="#2563EB"
+                    TextColor="White"
+                    CornerRadius="8"/>
+
+                <Button
+                    x:Name="AbaReceberButton"
+                    Grid.Column="1"
+                    Text="Contas a Receber"
+                    Clicked="OnAbaReceberClicked"
+                    BackgroundColor="#198754"
+                    TextColor="White"
+                    CornerRadius="8"/>
+            </Grid>
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1">
+
+            <ScrollView x:Name="PagarView" IsVisible="True">
+                <VerticalStackLayout Padding="20,5,20,20" Spacing="15">
+
+                    <Label
+                        Text="Cadastro e controle de despesas"
+                        FontSize="14"
+                        TextColor="Gray"/>
+
+                    <Frame BackgroundColor="White" CornerRadius="12" Padding="15" HasShadow="True">
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="Nova Despesa" FontSize="19" FontAttributes="Bold" TextColor="#172B4D"/>
+
+                            <Entry x:Name="DescricaoPagarEntry" Placeholder="Descrição da despesa"/>
+
+                            <Picker
+                                x:Name="FornecedorPicker"
+                                Title="Selecione um fornecedor (opcional)"/>
+
+                            <Entry x:Name="ValorPagarEntry" Placeholder="Valor (R$)" Keyboard="Numeric"/>
+
+                            <Entry x:Name="CategoriaEntry" Placeholder="Categoria (ex: Aluguel, Energia)"/>
+
+                            <Label Text="Data de vencimento" TextColor="#172B4D"/>
+                            <DatePicker x:Name="VencimentoPicker" Format="dd/MM/yyyy"/>
+
+                            <Editor
+                                x:Name="ObservacaoPagarEditor"
+                                Placeholder="Observações"
+                                HeightRequest="80"
+                                AutoSize="TextChanges"/>
+
+                            <Button
+                                Text="Salvar Despesa"
+                                Clicked="OnSalvarPagarClicked"
+                                BackgroundColor="#2563EB"
+                                TextColor="White"
+                                CornerRadius="8"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Label Text="Despesas Cadastradas" FontSize="20" FontAttributes="Bold" TextColor="#172B4D"/>
+
+                    <SearchBar
+                        x:Name="PesquisaPagarEntry"
+                        Placeholder="Pesquisar despesa..."
+                        TextChanged="OnPesquisaPagarChanged"/>
+
+                    <CollectionView x:Name="ContasPagarCollection" SelectionMode="None">
+                        <CollectionView.EmptyView>
+                            <Label Text="Nenhuma despesa cadastrada." HorizontalOptions="Center" TextColor="Gray" Padding="20"/>
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame BackgroundColor="White" CornerRadius="10" Padding="15" Margin="0,5" HasShadow="True">
+                                    <VerticalStackLayout Spacing="7">
+                                        <Label Text="{Binding Descricao}" FontSize="17" FontAttributes="Bold" TextColor="#172B4D"/>
+                                        <Label Text="{Binding Fornecedor}" TextColor="Gray"/>
+                                        <Label Text="{Binding ValorFormatado}" FontSize="16" FontAttributes="Bold" TextColor="#2563EB"/>
+                                        <Label Text="{Binding VencimentoFormatado}" TextColor="Gray"/>
+                                        <Label Text="{Binding Status}" FontAttributes="Bold" TextColor="{Binding CorStatus}"/>
+                                        <Button
+                                            Text="Registrar Pagamento"
+                                            Clicked="OnPagarClicked"
+                                            IsVisible="{Binding PodePagar}"
+                                            BackgroundColor="#15803D"
+                                            TextColor="White"
+                                            CornerRadius="8"/>
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <ScrollView x:Name="ReceberView" IsVisible="False">
+                <VerticalStackLayout Padding="20,5,20,20" Spacing="15">
+
+                    <Label
+                        Text="Cadastro e controle de recebimentos"
+                        FontSize="14"
+                        TextColor="Gray"/>
+
+                    <Frame BackgroundColor="White" CornerRadius="12" Padding="15" HasShadow="True">
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="Novo Recebimento" FontSize="19" FontAttributes="Bold" TextColor="#172B4D"/>
+
+                            <Label Text="Descrição" FontAttributes="Bold"/>
+                            <Entry x:Name="DescricaoReceberEntry" Placeholder="Ex.: Venda de computador"/>
+
+                            <Label Text="Cliente" FontAttributes="Bold"/>
+                            <Picker x:Name="ClientePicker" Title="Selecione o cliente"/>
+
+                            <Label Text="Venda relacionada" FontAttributes="Bold"/>
+                            <Picker x:Name="VendaPicker" Title="Selecione uma venda (opcional)"/>
+
+                            <Label Text="Valor a receber" FontAttributes="Bold"/>
+                            <Entry x:Name="ValorReceberEntry" Placeholder="0,00" Keyboard="Numeric"/>
+
+                            <Label Text="Data de vencimento" FontAttributes="Bold"/>
+                            <DatePicker x:Name="DataVencimentoPicker" Format="dd/MM/yyyy"/>
+
+                            <Label Text="Observações" FontAttributes="Bold"/>
+                            <Editor
+                                x:Name="ObservacaoReceberEditor"
+                                Placeholder="Informações adicionais..."
+                                AutoSize="TextChanges"
+                                HeightRequest="80"/>
+
+                            <Button
+                                Text="REGISTRAR CONTA A RECEBER"
+                                Clicked="OnSalvarReceberClicked"
+                                BackgroundColor="#198754"
+                                TextColor="White"
+                                CornerRadius="8"
+                                HeightRequest="48"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Label Text="Contas a Receber Cadastradas" FontSize="20" FontAttributes="Bold" TextColor="#172B4D"/>
+
+                    <SearchBar
+                        x:Name="PesquisaReceberEntry"
+                        Placeholder="Pesquisar por descrição ou cliente..."
+                        TextChanged="OnPesquisaReceberChanged"/>
+
+                    <CollectionView x:Name="ContasReceberCollection" SelectionMode="None">
+                        <CollectionView.EmptyView>
+                            <Label Text="Nenhuma conta a receber cadastrada." HorizontalOptions="Center" TextColor="Gray" Margin="10"/>
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame BackgroundColor="White" CornerRadius="10" Padding="12" Margin="0,5" HasShadow="True">
+                                    <VerticalStackLayout Spacing="7">
+                                        <Label Text="{Binding Descricao}" FontSize="16" FontAttributes="Bold" TextColor="#172B4D"/>
+                                        <Label Text="{Binding ClienteNome}" FontSize="13" TextColor="Gray"/>
+                                        <Label Text="{Binding ValorFormatado}" FontSize="17" FontAttributes="Bold" TextColor="#198754"/>
+                                        <Label Text="{Binding VencimentoFormatado}" FontSize="13" TextColor="Gray"/>
+                                        <Label Text="{Binding Status}" TextColor="{Binding CorStatus}" FontAttributes="Bold"/>
+                                        <Button
+                                            Text="REGISTRAR RECEBIMENTO"
+                                            Clicked="OnReceberClicked"
+                                            CommandParameter="{Binding Id}"
+                                            IsVisible="{Binding PodeReceber}"
+                                            BackgroundColor="#0D6EFD"
+                                            TextColor="White"
+                                            CornerRadius="8"
+                                            HeightRequest="42"/>
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </ScrollView>
+
+        </Grid>
+    </Grid>
+</ContentPage>

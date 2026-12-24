@@ -1,0 +1,16 @@
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	logallrefupdates = true
+	symlinks = false
+	ignorecase = true
+[remote "GestaoVendas_InfoTeckSys"]
+	url = https://github.com/bonavini2706/GestaoVendas_InfoTeckSys.git
+	fetch = +refs/heads/*:refs/remotes/GestaoVendas_InfoTeckSys/*
+[remote "origin"]
+	url = https://github.com/bonavini2706/GestaoVendas_InfoTeckSys.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+[branch "main"]
+	remote = origin
+	merge = refs/heads/main
