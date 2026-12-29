@@ -11,7 +11,6 @@
           ColumnSpacing="18"
           Padding="20">
 
-        <!-- ÁREA DE PRODUTOS -->
         <ScrollView Grid.Column="0">
 
             <VerticalStackLayout Spacing="16">
@@ -22,7 +21,6 @@
                     FontAttributes="Bold"
                     TextColor="#172B4D"/>
 
-                <!-- CLIENTE -->
                 <Border
                     BackgroundColor="White"
                     Stroke="#E0E5ED"
@@ -32,20 +30,31 @@
                     <VerticalStackLayout Spacing="10">
 
                         <Label
-                            Text="Dados do Cliente"
+                            Text="Dados para nota fiscal"
                             FontSize="18"
                             FontAttributes="Bold"
                             TextColor="#172B4D"/>
+                        
+                        <Label
+                            Text="CPF ou CNPJ (opcional)"
+                            FontSize="13"
+                            TextColor="#64748B"/>
 
-                        <Picker
-                            x:Name="ClientePicker"
-                            Title="Selecione o cliente"
-                            TextColor="#172B4D"/>
+                        <Entry
+                            x:Name="CpfCnpjEntry"
+                            Placeholder="Digite o CPF ou CNPJ"
+                            Keyboard="Numeric"
+                            MaxLength="18"/>
+
+
+                        <Label
+                            Text="Deixe em branco caso não queira informar o documento."
+                            FontSize="11"
+                            TextColor="#64748B"/>
 
                     </VerticalStackLayout>
                 </Border>
 
-                <!-- ADICIONAR PRODUTO -->
                 <Border
                     BackgroundColor="White"
                     Stroke="#E0E5ED"
@@ -60,14 +69,9 @@
                             FontAttributes="Bold"
                             TextColor="#172B4D"/>
 
-                        <Label
-                            Text="Escolha um produto disponível para adicionar à venda."
-                            FontSize="13"
-                            TextColor="#64748B"/>
-
                         <Picker
                             x:Name="ProdutoPicker"
-                            Title="Selecione o produto"
+                            Title="Escolha um produto disponível para adicionar à venda."
                             TextColor="#172B4D"/>
 
                         <Grid ColumnDefinitions="*,*"
@@ -116,31 +120,10 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <Border
-                    BackgroundColor="#EFF6FF"
-                    Stroke="#BFDBFE"
-                    StrokeShape="RoundRectangle 12"
-                    Padding="15">
-
-                    <VerticalStackLayout Spacing="5">
-
-                        <Label
-                            Text="Como funciona?"
-                            FontAttributes="Bold"
-                            TextColor="#1D4ED8"/>
-
-                        <Label
-                            Text="Selecione o produto, informe a quantidade e adicione ao carrinho. Os valores serão calculados automaticamente no painel ao lado."
-                            FontSize="13"
-                            TextColor="#334155"/>
-
-                    </VerticalStackLayout>
-                </Border>
 
             </VerticalStackLayout>
         </ScrollView>
 
-        <!-- PAINEL LATERAL DO CARRINHO -->
         <ScrollView Grid.Column="1">
 
             <VerticalStackLayout Spacing="14">
@@ -309,7 +292,6 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <!-- RESUMO -->
                 <Border
                     BackgroundColor="White"
                     Stroke="#E0E5ED"

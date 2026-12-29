@@ -5,6 +5,8 @@ using InfoTechSys.Services;
 using Microsoft.EntityFrameworkCore;
 using System.Globalization;
 using System.Linq;
+using Microsoft.Maui.ApplicationModel;
+using System.IO;
 
 namespace InfoTechSys.Views;
 
@@ -12,7 +14,6 @@ public partial class VendasPage : ContentPage
 {
     private readonly IDbContextFactory<AppDbContext> _contextFactory;
 
-    private List<Cliente> _clientes = new();
     private List<Produto> _produtos = new();
     private List<ItemCarrinho> _carrinho = new();
 
@@ -20,7 +21,6 @@ public partial class VendasPage : ContentPage
 
     private bool _acessoLiberado;
 
-  
     private bool _permiteDesconto = true;
     private decimal _descontoMaximoPercentual = 10m;
 
@@ -124,7 +124,6 @@ public partial class VendasPage : ContentPage
             return;
 
         await CarregarConfiguracoesDescontoAsync();
-        await CarregarClientesAsync();
         await CarregarProdutosAsync();
 
         AtualizarValores();
@@ -170,33 +169,6 @@ public partial class VendasPage : ContentPage
             await DisplayAlert(
                 "Erro",
                 $"Não foi possível carregar as regras de desconto: {ex.Message}",
-                "OK");
-        }
-    }
-
-    private async Task CarregarClientesAsync()
-    {
-        try
-        {
-            await using var banco =
-                await _contextFactory.CreateDbContextAsync();
-
-            _clientes = await banco.Clientes
-                .AsNoTracking()
-                .Where(c => c.Ativo)
-                .OrderBy(c => c.Nome)
-                .ToListAsync();
-
-            ClientePicker.ItemsSource = _clientes;
-
-            ClientePicker.ItemDisplayBinding =
-                new Binding(nameof(Cliente.Nome));
-        }
-        catch (Exception ex)
-        {
-            await DisplayAlert(
-                "Erro",
-                $"Erro ao carregar clientes: {ex.Message}",
                 "OK");
         }
     }
@@ -465,6 +437,79 @@ public partial class VendasPage : ContentPage
             $"{_carrinho.Sum(i => i.Quantidade)} unidade(s)";
     }
 
+    private static string SomenteNumeros(string? documento)
+    {
+        return new string(
+            (documento ?? string.Empty)
+            .Where(char.IsDigit)
+            .ToArray());
+    }
+
+    private static bool ValidarCpfCnpj(string documento)
+    {
+        if (documento.Length == 11)
+        {
+            if (documento.All(c => c == documento[0]))
+                return false;
+
+            int[] pesos1 = { 10, 9, 8, 7, 6, 5, 4, 3, 2 };
+            int[] pesos2 = { 11, 10, 9, 8, 7, 6, 5, 4, 3, 2 };
+
+            int soma = 0;
+
+            for (int i = 0; i < 9; i++)
+                soma += (documento[i] - '0') * pesos1[i];
+
+            int resto = soma % 11;
+            int digito1 = resto < 2 ? 0 : 11 - resto;
+
+            if (digito1 != documento[9] - '0')
+                return false;
+
+            soma = 0;
+
+            for (int i = 0; i < 10; i++)
+                soma += (documento[i] - '0') * pesos2[i];
+
+            resto = soma % 11;
+            int digito2 = resto < 2 ? 0 : 11 - resto;
+
+            return digito2 == documento[10] - '0';
+        }
+
+        if (documento.Length == 14)
+        {
+            if (documento.All(c => c == documento[0]))
+                return false;
+
+            int[] pesos1 = { 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2 };
+            int[] pesos2 = { 6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2 };
+
+            int soma = 0;
+
+            for (int i = 0; i < 12; i++)
+                soma += (documento[i] - '0') * pesos1[i];
+
+            int resto = soma % 11;
+            int digito1 = resto < 2 ? 0 : 11 - resto;
+
+            if (digito1 != documento[12] - '0')
+                return false;
+
+            soma = 0;
+
+            for (int i = 0; i < 13; i++)
+                soma += (documento[i] - '0') * pesos2[i];
+
+            resto = soma % 11;
+            int digito2 = resto < 2 ? 0 : 11 - resto;
+
+            return digito2 == documento[13] - '0';
+        }
+
+        return false;
+    }
+
     private async void OnFinalizarVendaClicked(
         object sender,
         EventArgs e)
@@ -477,6 +522,20 @@ public partial class VendasPage : ContentPage
             await DisplayAlert(
                 "Atenção",
                 "Adicione pelo menos um produto à venda.",
+                "OK");
+
+            return;
+        }
+
+        string documentoFiscal =
+            SomenteNumeros(CpfCnpjEntry.Text);
+
+        if (!string.IsNullOrWhiteSpace(CpfCnpjEntry.Text) &&
+            !ValidarCpfCnpj(documentoFiscal))
+        {
+            await DisplayAlert(
+                "Documento inválido",
+                "Informe um CPF ou CNPJ válido, ou deixe o campo vazio.",
                 "OK");
 
             return;
@@ -535,6 +594,7 @@ public partial class VendasPage : ContentPage
 
         bool confirmar = await DisplayAlert(
             "Confirmar venda",
+            $"CPF/CNPJ: {(string.IsNullOrEmpty(documentoFiscal) ? "Não informado" : documentoFiscal)}\n" +
             $"Subtotal: {subtotal:C2}\n" +
             $"Desconto: {desconto:C2}\n" +
             $"Total: {total:C2}\n\n" +
@@ -626,8 +686,11 @@ public partial class VendasPage : ContentPage
 
             var venda = new Venda
             {
-                ClienteId =
-                    (ClientePicker.SelectedItem as Cliente)?.Id,
+                ClienteId = null,
+
+                DocumentoFiscal = string.IsNullOrWhiteSpace(documentoFiscal)
+                    ? null
+                    : documentoFiscal,
 
                 DataVenda = DateTime.Now,
 
@@ -677,20 +740,38 @@ public partial class VendasPage : ContentPage
 
             await transacao.CommitAsync();
 
-            await DisplayAlert(
-                "Venda concluída!",
-                $"Venda número: {venda.Id}\n" +
-                $"Subtotal: {subtotal:C2}\n" +
-                $"Desconto: {desconto:C2}\n" +
-                $"Total: {total:C2}\n\n" +
-                "Estoque atualizado com sucesso!",
-                "OK");
+                var itensComprovante = _carrinho.Select(item =>
+                    new ItemComprovante
+                    {
+                        Nome = item.Nome,
+                        Quantidade = item.Quantidade,
+                        PrecoUnitario = item.PrecoUnitario,
+                        Subtotal = item.Subtotal
+                    }).ToList();
+
+            bool imprimir = await DisplayAlert(
+                    "Venda concluída!",
+                    $"Venda número: {venda.Id}\n" +
+                    $"CPF/CNPJ: {(string.IsNullOrEmpty(documentoFiscal) ? "Não informado" : documentoFiscal)}\n" +
+                    $"Subtotal: {subtotal:C2}\n" +
+                    $"Desconto: {desconto:C2}\n" +
+                    $"Total: {total:C2}\n\n" +
+                    "Deseja imprimir o comprovante?",
+                    "Imprimir",
+                    "Agora não");
+
+            if (imprimir)
+            {
+               await ImprimirComprovanteAsync(
+                 venda,
+                 itensComprovante);
+            }
 
             _carrinho.Clear();
 
             AtualizarCarrinho();
 
-            ClientePicker.SelectedItem = null;
+            CpfCnpjEntry.Text = string.Empty;
 
             DescontoEntry.Text = string.Empty;
 
@@ -716,6 +797,46 @@ public partial class VendasPage : ContentPage
         {
             await DisplayAlert(
                 "Erro ao finalizar venda",
+                ex.Message,
+                "OK");
+        }
+    }
+    private async Task ImprimirComprovanteAsync(
+    Venda venda,
+    List<ItemComprovante> itens)
+    {
+        try
+        {
+            var gerador = new ComprovanteVendaPdf();
+
+            byte[] pdf = gerador.Gerar(
+                venda.Id,
+                venda.DataVenda,
+                venda.DocumentoFiscal,
+                venda.Subtotal,
+                venda.Desconto,
+                venda.Total,
+                itens);
+
+            string nomeArquivo = $"Comprovante_Venda_{venda.Id}.pdf";
+
+            string caminho = Path.Combine(
+                FileSystem.CacheDirectory,
+                nomeArquivo);
+
+            await File.WriteAllBytesAsync(caminho, pdf);
+
+            await Share.Default.RequestAsync(
+                new ShareFileRequest
+                {
+                    Title = "Comprovante de venda",
+                    File = new ShareFile(caminho)
+                });
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert(
+                "Erro ao gerar comprovante",
                 ex.Message,
                 "OK");
         }

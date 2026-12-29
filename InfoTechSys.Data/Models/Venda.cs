@@ -13,6 +13,9 @@ public class Venda
 
     public Cliente? Cliente { get; set; }
 
+    [MaxLength(14)]
+    public string? DocumentoFiscal { get; set; }
+
     public DateTime DataVenda { get; set; } = DateTime.Now;
 
     [Column(TypeName = "decimal(18,2)")]
